@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="eye"></span><span class="eye alt"></span></div>
+      <div>
+        <h1>Double Take</h1>
+        <p id="level-name">Seaside Morning</p>
+      </div>
+    </div>
+
+    <div id="counter" title="Differences found">
+      <strong id="found-count">0 / 5</strong>
+      <span id="left-count">5 still hiding</span>
+    </div>
+
+    <div id="timer-wrap" title="Time left">
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+      <span id="timer-text">2:00</span>
+    </div>
+
+    <div id="hearts" title="Mistakes left"></div>
+    <div id="score" title="Score"><span>Score</span><strong id="score-value">0</strong></div>
+
+    <nav id="tools">
+      <button id="btn-hint" type="button" title="Hint (H)">Hint <b id="hint-count">3</b></button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-sound" type="button" title="Sound on/off">Sound</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">Restart</button>
+    </nav>
+  </header>
+
+  <section id="stage">
+    <figure class="panel">
+      <canvas id="panel-left" width="800" height="600"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel">
+      <canvas id="panel-right" width="800" height="600"></canvas>
+      <figcaption>Spot the changes</figcaption>
+    </figure>
+    <div id="toast" role="status"></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">Level complete</p>
+        <h2 id="overlay-title">Sharp eyes!</h2>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <p id="overlay-text"></p>
+        <div id="overlay-actions"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <ol id="level-dots"></ol>
+    <p id="howto">Click a difference in either picture. Three wrong clicks end the hunt — press <kbd>H</kbd> for a hint, <kbd>P</kbd> to pause.</p>
+    <p id="best"></p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
